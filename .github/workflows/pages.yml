@@ -1,0 +1,81 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 */6 * * *"   # rebuild so the page flips to "expired" without a manual push
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      expired: ${{ steps.build.outputs.expired }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: build
+        run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  indexnow:
+    # Tell Bing & co. the page changed (only on real commits, not the 6-hourly rebuild).
+    needs: deploy
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping IndexNow
+        run: |
+          KEY=$(node -p "require('./offer.json').indexNowKey || ''")
+          SITE=$(node -p "require('./offer.json').siteUrl")
+          if [ -n "$KEY" ]; then
+            curl -fsS --get "https://api.indexnow.org/indexnow" \
+              --data-urlencode "url=$SITE" \
+              --data-urlencode "key=$KEY" \
+              --data-urlencode "keyLocation=${SITE}${KEY}.txt" || echo "IndexNow ping failed (non-fatal)"
+          fi
+
+  notify-expired:
+    # GitHub e-mails you when an issue is opened in your repo.
+    needs: build
+    if: needs.build.outputs.expired == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open an issue once per expired offer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EXPIRES=$(node -p "require('./offer.json').expiresAt")
+          TITLE="Referral offer expired ($EXPIRES)"
+          if [ -z "$(gh issue list --state all --search "\"$TITLE\" in:title" --json number --jq '.[0].number')" ]; then
+            gh issue create --title "$TITLE" \
+              --body "The referral offer on this site ended. Edit \`offer.json\` (couponUrl, expiresAt, expiresTimeLabel) and commit to publish the next one. Until then the page shows the 'offer ended' state."
+          fi

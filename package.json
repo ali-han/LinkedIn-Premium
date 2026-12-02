@@ -1,0 +1,9 @@
+{
+  "name": "linkedin-premium-referral",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && npx --yes serve dist"
+  }
+}

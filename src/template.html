@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="{{lang}}" data-state="{{state}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{pageTitle}}</title>
+<meta name="description" content="{{pageDescription}}">
+<link rel="canonical" href="{{canonical}}">
+{{{alternates}}}
+<link rel="alternate" type="text/markdown" href="{{canonical}}index.md">
+{{{verification}}}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="{{ownerName}}">
+<meta name="theme-color" content="#f5efe3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LinkedIn {{plan}} free trial">
+<meta property="og:title" content="{{pageTitle}}">
+<meta property="og:description" content="{{pageDescription}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:locale" content="{{ogLocale}}">
+{{{ogImage}}}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{pageTitle}}">
+<meta name="twitter:description" content="{{pageDescription}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a4d8c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23f5efe3'%3E2%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{{{jsonld}}}</script>
+<style>{{{css}}}</style>
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+
+<main id="main">
+  <header class="hero">
+    <p class="kicker">{{kicker}}</p>
+    <h1>{{h1}}</h1>
+    <p class="lead">{{lead}}</p>
+
+    <div class="when-active">
+      <a class="btn" href="{{couponUrl}}" rel="noopener sponsored" target="_blank">{{ctaActive}} <span aria-hidden="true">→</span></a>
+      <p class="fine">{{ctaActiveNote}}</p>
+
+      <div class="clock" data-expires="{{expiresAt}}" role="timer" aria-label="{{countdownLabel}}">
+        <p class="clock-label">{{countdownLabel}}</p>
+        <div class="clock-row" aria-hidden="true">
+          <div><b data-u="d">--</b><span>{{u_d}}</span></div>
+          <div><b data-u="h">--</b><span>{{u_h}}</span></div>
+          <div><b data-u="m">--</b><span>{{u_m}}</span></div>
+          <div><b data-u="s">--</b><span>{{u_s}}</span></div>
+        </div>
+      </div>
+      <p class="fine ends">{{endsAt}}</p>
+      <div class="stamp" aria-hidden="true">{{stamp}}</div>
+    </div>
+
+    <div class="when-expired">
+      <h2 class="expired-title">{{expiredTitle}}</h2>
+      <p>{{expiredText}}</p>
+      <a class="btn" href="{{contactUrl}}" rel="noopener" target="_blank">{{ctaExpired}} <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <section class="block short" aria-labelledby="short">
+    <h2 id="short">{{shortLabel}}</h2>
+    <p class="answer">{{answer}}</p>
+    <p class="fine">{{updatedLabel}}: <time datetime="{{today}}">{{updatedDate}}</time></p>
+  </section>
+
+  <section class="block" aria-labelledby="included">
+    <h2 id="included">{{includedHeading}}</h2>
+    <p>{{includedIntro}}</p>
+    <ul class="included">
+      {{{includedHtml}}}
+    </ul>
+    <p class="fine">{{includedNote}}</p>
+  </section>
+
+  <section class="block" aria-labelledby="steps">
+    <h2 id="steps">{{stepsHeading}}</h2>
+    <ol class="steps">
+      {{{stepsHtml}}}
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="faq">
+    <h2 id="faq">{{faqHeading}}</h2>
+    <div class="faq">
+      {{{faqHtml}}}
+    </div>
+  </section>
+
+  <section class="block about" aria-labelledby="about">
+    <h2 id="about">{{aboutHeading}}</h2>
+    <p>{{about}}</p>
+    <p><a class="textlink" href="{{contactUrl}}" rel="noopener" target="_blank">{{aboutLink}} →</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>{{footer}}</p>
+  <p><a href="index.md" type="text/markdown">{{mdLabel}}</a> · <a href="{{base}}llms.txt">llms.txt</a></p>
+  {{{langSwitch}}}
+</footer>
+
+<script>{{{js}}}</script>
+</body>
+</html>
