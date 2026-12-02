@@ -20,7 +20,7 @@ After `expiresAt` the page switches to "offer ended" (also live in the visitor's
 
 ## Where it lives
 
-- **Primary:** https://chaimpremium.netlify.app/ (Netlify builds this repo; settings in `netlify.toml`). Canonical URLs, sitemap and structured data all point here via `siteUrl`.
+- **Primary:** https://claimpremium.netlify.app/ (Netlify builds this repo; settings in `netlify.toml`). Canonical URLs, sitemap and structured data all point here via `siteUrl`.
 - **Secondary:** https://ali-han.github.io/LinkedIn-Premium/ (GitHub Pages, deployed by the Action). Its pages carry a canonical tag pointing to the primary, so search engines treat it as a mirror.
 
 ## Publish (once)
