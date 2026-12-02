@@ -13,8 +13,8 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:5.5rem}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
-.skip{position:absolute;left:-999px;top:0;background:var(--blue);color:#fff;padding:.6rem 1rem;z-index:100}
-.skip:focus{left:1rem;top:1rem}
+.skip{position:absolute;inset-inline-start:-999px;top:0;background:var(--blue);color:#fff;padding:.6rem 1rem;z-index:100}
+.skip:focus{inset-inline-start:1rem;top:1rem}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 /* ---------- sticky countdown bar ---------- */
@@ -31,7 +31,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
 .bar-left{display:flex;align-items:center;gap:1rem;min-width:0}
 .bar-expired{font-weight:600}
 
-.clock{display:flex;align-items:flex-start;gap:.7rem}
+.clock{display:flex;align-items:flex-start;gap:.7rem;direction:ltr}
 .g{display:flex;flex-direction:column;align-items:center}
 .g small{font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-top:.25rem;line-height:1}
 .pair{display:inline-flex;gap:2px}
@@ -89,7 +89,7 @@ h1{font:700 clamp(2.1rem,6.5vw,3.3rem)/1.1 var(--sans);letter-spacing:-.02em;mar
 h2{font:700 clamp(1.4rem,4.2vw,1.8rem)/1.25 var(--sans);margin:0 0 .9rem;letter-spacing:-.01em}
 .block p{max-width:38em}
 
-.short .answer{font-size:1.1rem;background:var(--blue-wash);border-left:4px solid var(--blue);padding:1rem 1.2rem;border-radius:0 8px 8px 0;margin:0}
+.short .answer{font-size:1.1rem;background:var(--blue-wash);border-inline-start:4px solid var(--blue);padding:1rem 1.2rem;border-start-end-radius:8px;border-end-end-radius:8px;margin:0}
 
 .included{list-style:none;margin:1.4rem 0;padding:0;display:grid;gap:.8rem}
 .included li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;border-top:3px solid var(--blue)}
@@ -107,11 +107,11 @@ h2{font:700 clamp(1.4rem,4.2vw,1.8rem)/1.25 var(--sans);margin:0 0 .9rem;letter-
 
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{
-  cursor:pointer;font-weight:600;font-size:1.05rem;padding:1rem 2rem 1rem 0;
+  cursor:pointer;font-weight:600;font-size:1.05rem;padding-block:1rem;padding-inline:0 2rem;
   list-style:none;position:relative;
 }
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:.3rem;top:.85rem;font:400 1.6rem/1 var(--sans);color:var(--blue)}
+.faq summary::after{content:"+";position:absolute;inset-inline-end:.3rem;top:.85rem;font:400 1.6rem/1 var(--sans);color:var(--blue)}
 .faq details[open] summary::after{content:"–"}
 .faq p{margin:0 0 1.1rem;color:var(--ink-soft)}
 
@@ -121,6 +121,17 @@ h2{font:700 clamp(1.4rem,4.2vw,1.8rem)/1.25 var(--sans);margin:0 0 .9rem;letter-
 footer{max-width:46rem;margin:0 auto;padding:1.8rem 1.25rem 3.5rem;font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--line)}
 footer p{margin:0 0 .6rem;max-width:42em}
 footer a{color:inherit}
+.langs{margin:1.2rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem .9rem;line-height:1.5}
+.langs [aria-current]{font-weight:700;color:var(--ink);text-decoration:none}
+
+/* ---------- scripts that need their own typography ---------- */
+/* letter-spacing breaks Arabic/Hebrew joining and Indic/Thai clusters */
+:lang(ar) *,:lang(he) *,:lang(hi) *,:lang(th) *,:lang(ja) *,:lang(ko) *{letter-spacing:0!important}
+/* tall marks (Arabic, Indic, Thai, Vietnamese stacked diacritics) need more line height */
+:lang(ar) h1,:lang(hi) h1,:lang(th) h1{line-height:1.4}
+:lang(ar) h2,:lang(hi) h2,:lang(th) h2{line-height:1.5}
+:lang(vi) h1,:lang(he) h1{line-height:1.25}
+:lang(ar) body,:lang(hi) body,:lang(th) body{line-height:1.75}
 
 /* ---------- state ---------- */
 [data-state="expired"] .when-active,

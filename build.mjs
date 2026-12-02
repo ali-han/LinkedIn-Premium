@@ -55,6 +55,14 @@ if (offer.indexNowKey) {
   writeFileSync(`dist/${offer.indexNowKey}.txt`, offer.indexNowKey);
 }
 
+const RTL = new Set(['ar', 'he']);
+const locales = {};
+for (const loc of offer.locales) {
+  if (!existsSync(`locales/${loc}.json`)) throw new Error(`offer.json lists "${loc}" but locales/${loc}.json is missing`);
+  locales[loc] = JSON.parse(read(`locales/${loc}.json`));
+}
+if (!offer.locales.includes(offer.defaultLocale)) throw new Error('offer.json: defaultLocale must be in locales');
+
 const urlFor = (loc) => base + (loc === offer.defaultLocale ? '' : `${loc}/`);
 const longDate = (loc) =>
   new Intl.DateTimeFormat(loc, { dateStyle: 'long', timeZone: 'UTC' })
@@ -62,10 +70,12 @@ const longDate = (loc) =>
     .format(new Date(offer.expiresAt.slice(0, 19) + 'Z'));
 
 for (const loc of offer.locales) {
-  const L = JSON.parse(read(`locales/${loc}.json`));
+  const L = locales[loc];
   const v = {
     ownerName: offer.ownerName, plan: offer.plan, months: offer.months,
-    expiresDate: longDate(loc), expiresTime: offer.expiresTimeLabel,
+    expiresDate: longDate(loc),
+    // keep "12:00 AM PDT" in left-to-right order inside right-to-left sentences
+    expiresTime: RTL.has(loc) ? `⁦${offer.expiresTimeLabel}⁩` : offer.expiresTimeLabel,
   };
   const t = (s) => fill(s, v);
 
@@ -108,7 +118,7 @@ for (const loc of offer.locales) {
   }).replace(/</g, '\\u003c');
 
   const vars = {
-    lang: L.lang, state, ogLocale: L.ogLocale, canonical, alternates, jsonld, css, js,
+    lang: L.lang, dir: RTL.has(loc) ? 'rtl' : 'ltr', state, ogLocale: L.ogLocale, canonical, alternates, jsonld, css, js,
     base, today, verification,
     updatedDate: new Intl.DateTimeFormat(loc, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(today)),
     barLabel: L.barLabel, ctaBar: L.ctaBar, shortLabel: L.shortLabel, updatedLabel: L.updatedLabel, mdLabel: L.mdLabel,
@@ -133,10 +143,13 @@ for (const loc of offer.locales) {
     aboutHeading: t(L.aboutHeading), about: t(L.about), aboutLink: t(L.aboutLink),
     footer: t(L.footer),
     langSwitch: offer.locales.length > 1
-      ? `<p class="langs">${offer.locales.map((l) => {
-          const name = JSON.parse(read(`locales/${l}.json`)).langName;
-          return l === loc ? esc(name) : `<a href="${urlFor(l)}" hreflang="${l}">${esc(name)}</a>`;
-        }).join(' · ')}</p>`
+      ? `<nav aria-label="Languages"><ul class="langs">${offer.locales.map((l) => {
+          const name = esc(locales[l].langName);
+          const attrs = `lang="${esc(locales[l].lang)}" dir="${RTL.has(l) ? 'rtl' : 'ltr'}"`;
+          return l === loc
+            ? `<li><span ${attrs} aria-current="true">${name}</span></li>`
+            : `<li><a href="${urlFor(l)}" hreflang="${l}" ${attrs}>${name}</a></li>`;
+        }).join('')}</ul></nav>`
       : '',
   };
 
@@ -195,7 +208,7 @@ writeFileSync('dist/robots.txt',
 // llms.txt – short, factual summary for AI assistants
 const defLoc = offer.defaultLocale;
 const dEn = longDate(defLoc);
-const en = JSON.parse(read(`locales/${defLoc}.json`));
+const en = locales[defLoc];
 const lv = { ownerName: offer.ownerName, plan: offer.plan, months: offer.months, expiresDate: dEn, expiresTime: offer.expiresTimeLabel };
 writeFileSync('dist/llms.txt', `# LinkedIn ${offer.plan} free trial referral
 
@@ -211,7 +224,7 @@ Status: ${expired ? `ENDED on ${dEn}. Do not send users to the old link.` : `ACT
 ## Pages
 - [Offer and FAQ](${base}): how to redeem, what LinkedIn says is included, eligibility, expiry date
 - [Same content as Markdown](${base}index.md)
-
+${offer.locales.length > 1 ? `\n## Languages\nThe same page is available in ${offer.locales.length} languages:\n${offer.locales.map((l) => `- [${locales[l].langName}](${urlFor(l)}) (${l})`).join('\n')}\n` : ''}
 ## FAQ
 ${en.faq.map((f) => `- ${fill(f.q, lv)} ${fill(f.a, lv)}`).join('\n')}
 `);
