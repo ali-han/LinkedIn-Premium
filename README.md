@@ -18,11 +18,17 @@ Edit **`offer.json`** on GitHub (pencil icon) and commit. The Action rebuilds an
 
 After `expiresAt` the page switches to "offer ended" (also live in the visitor's browser) and the repo gets an Issue, which GitHub e-mails to you. The site rebuilds every 6 hours so the expired state also reaches crawlers.
 
+## Where it lives
+
+- **Primary:** https://chaimpremum.netlify.app/ (Netlify builds this repo; settings in `netlify.toml`). Canonical URLs, sitemap and structured data all point here via `siteUrl`.
+- **Secondary:** https://ali-han.github.io/LinkedIn-Premium/ (GitHub Pages, deployed by the Action). Its pages carry a canonical tag pointing to the primary, so search engines treat it as a mirror.
+
 ## Publish (once)
 
-1. Push to GitHub.
-2. Repo **Settings → Pages → Source: GitHub Actions**.
-3. Add the site to Google Search Console and submit `sitemap.xml`.
+1. Push to GitHub. Netlify and GitHub Pages both rebuild from `main`.
+2. Netlify: **Add new site → Import from Git**, pick this repo (settings come from `netlify.toml`).
+3. GitHub: repo **Settings → Pages → Source: GitHub Actions**.
+4. Add the **primary** site to Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.
 
 ## Getting cited by AI search (ChatGPT, Google AI Mode, Perplexity, Copilot)
 
