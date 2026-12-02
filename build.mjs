@@ -111,7 +111,7 @@ for (const loc of offer.locales) {
     lang: L.lang, state, ogLocale: L.ogLocale, canonical, alternates, jsonld, css, js,
     base, today, verification,
     updatedDate: new Intl.DateTimeFormat(loc, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(today)),
-    shortLabel: L.shortLabel, updatedLabel: L.updatedLabel, mdLabel: L.mdLabel,
+    barLabel: L.barLabel, ctaBar: L.ctaBar, shortLabel: L.shortLabel, updatedLabel: L.updatedLabel, mdLabel: L.mdLabel,
     answer: t(expired ? L.answerExpired : L.answerActive),
     ownerName: offer.ownerName, plan: offer.plan,
     pageTitle, pageDescription,

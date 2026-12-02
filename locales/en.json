@@ -10,6 +10,8 @@
   "ctaActiveNote": "Opens LinkedIn. Terms apply.",
   "ctaExpired": "Message me on LinkedIn",
   "stamp": "Ends {{expiresDate}}",
+  "barLabel": "Offer ends in",
+  "ctaBar": "Claim free trial",
   "shortLabel": "In short",
   "answerActive": "Yes, a free {{months}}-month LinkedIn {{plan}} trial is available through this referral link until {{expiresDate}} at {{expiresTime}}. Log in to LinkedIn, open the link and follow LinkedIn's steps. LinkedIn decides eligibility and its terms apply.",
   "answerExpired": "The free {{months}}-month LinkedIn {{plan}} referral offer on this page ended on {{expiresDate}} and the link no longer works. New offers are posted here when available; message {{ownerName}} on LinkedIn to hear about the next one.",

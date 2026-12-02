@@ -11,7 +11,8 @@
 {{{verification}}}
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="{{ownerName}}">
-<meta name="theme-color" content="#f5efe3">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LinkedIn {{plan}} free trial">
 <meta property="og:title" content="{{pageTitle}}">
@@ -22,12 +23,31 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{pageTitle}}">
 <meta name="twitter:description" content="{{pageDescription}}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a4d8c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23f5efe3'%3E2%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a66c2'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3E2%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{{{jsonld}}}</script>
 <style>{{{css}}}</style>
 </head>
 <body>
 <a class="skip" href="#main">{{skip}}</a>
+
+<div class="bar">
+  <div class="bar-in when-active">
+    <div class="bar-left">
+      <span class="bar-label">{{barLabel}}</span>
+      <div class="clock" data-expires="{{expiresAt}}" role="timer" aria-label="{{countdownLabel}}">
+        <div class="g" data-u="d"><div class="pair" aria-hidden="true"></div><small>{{u_d}}</small></div>
+        <div class="g" data-u="h"><div class="pair" aria-hidden="true"></div><small>{{u_h}}</small></div>
+        <div class="g" data-u="m"><div class="pair" aria-hidden="true"></div><small>{{u_m}}</small></div>
+        <div class="g" data-u="s"><div class="pair" aria-hidden="true"></div><small>{{u_s}}</small></div>
+      </div>
+    </div>
+    <a class="btn small" href="{{couponUrl}}" rel="noopener sponsored" target="_blank">{{ctaBar}}</a>
+  </div>
+  <div class="bar-in when-expired">
+    <span class="bar-expired">{{expiredTitle}}</span>
+    <a class="btn small" href="{{contactUrl}}" rel="noopener" target="_blank">{{ctaExpired}}</a>
+  </div>
+</div>
 
 <main id="main">
   <header class="hero">
@@ -36,26 +56,15 @@
     <p class="lead">{{lead}}</p>
 
     <div class="when-active">
-      <a class="btn" href="{{couponUrl}}" rel="noopener sponsored" target="_blank">{{ctaActive}} <span aria-hidden="true">→</span></a>
+      <a class="btn" href="{{couponUrl}}" rel="noopener sponsored" target="_blank">{{ctaActive}} →</a>
       <p class="fine">{{ctaActiveNote}}</p>
-
-      <div class="clock" data-expires="{{expiresAt}}" role="timer" aria-label="{{countdownLabel}}">
-        <p class="clock-label">{{countdownLabel}}</p>
-        <div class="clock-row" aria-hidden="true">
-          <div><b data-u="d">--</b><span>{{u_d}}</span></div>
-          <div><b data-u="h">--</b><span>{{u_h}}</span></div>
-          <div><b data-u="m">--</b><span>{{u_m}}</span></div>
-          <div><b data-u="s">--</b><span>{{u_s}}</span></div>
-        </div>
-      </div>
-      <p class="fine ends">{{endsAt}}</p>
-      <div class="stamp" aria-hidden="true">{{stamp}}</div>
+      <p class="fine">{{endsAt}}</p>
     </div>
 
     <div class="when-expired">
       <h2 class="expired-title">{{expiredTitle}}</h2>
       <p>{{expiredText}}</p>
-      <a class="btn" href="{{contactUrl}}" rel="noopener" target="_blank">{{ctaExpired}} <span aria-hidden="true">→</span></a>
+      <a class="btn" href="{{contactUrl}}" rel="noopener" target="_blank">{{ctaExpired}} →</a>
     </div>
   </header>
 
